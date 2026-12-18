@@ -1,0 +1,7 @@
+{
+  "name": "mstack",
+  "description": "Agent skills for Drupal and Drupal.org contribution",
+  "author": { "name": "mglaman" },
+  "license": "MIT",
+  "skills": ["."]
+}

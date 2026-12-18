@@ -1,0 +1,12 @@
+{
+  "name": "mstack",
+  "description": "Matt Glaman's agent skills for Drupal and Drupal.org contribution",
+  "owner": { "name": "mglaman" },
+  "plugins": [
+    {
+      "name": "mstack",
+      "source": "./",
+      "description": "Agent skills for Drupal and Drupal.org contribution"
+    }
+  ]
+}
