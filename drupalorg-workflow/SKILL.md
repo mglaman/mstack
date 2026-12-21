@@ -63,7 +63,7 @@ glab api "projects/issue%2F<project>-<iid>/members/all" | grep <username>
 
 ### Commits and history
 
-- Fix merge conflicts by rebasing onto the target branch. Don't merge the target branch in. You don't need to ask first.
+- Fix merge conflicts by rebasing onto the target branch. Don't merge the target branch in. You don't need to ask first, and the push is part of the rebase: push right away, also to another contributor's issue fork (run `issue:get-access` first). Let CI run the tests. Ask only when a conflict needs a judgment call about someone else's code.
 - Use `--force-with-lease` only on the push right after a rebase. Later commits are fast-forwards and take a plain `git push`.
 - Keep every contributor commit and its author. drupal.org credit comes from that history. Never squash or fixup other people's commits, and never amend. Put your fixes in a new commit.
 - Match the project's commit style. Check `git log --oneline -5` on the default branch first.
@@ -90,7 +90,9 @@ git remote remove glab-head
 Never merge an MR, set auto-merge, or offer to. The user sets auto-merge with the formatted, attributed commit message. Say it's ready and list the MRs in merge order. Never push to a project's default branch unless the user says yes in that moment.
 
 - `glab mr approve` returns 403 on public projects; approvals are off. Give a +1 with an MR note instead. Private `security/` forks do take approvals, and the user clicks Approve themselves.
-- Before you say a second MR will need a rebase, check `merge_trains_enabled` on the project. With merge trains on, several MRs auto-merge in order without a rebase.
+- Before you say a second MR will need a rebase, check `merge_trains_enabled` on the project. With merge trains on, several MRs auto-merge in order without a rebase only if they don't change the same lines. Compare their changed files first, and list any MR that overlaps one ahead of it as needing a rebase after that one merges.
+- Before you call an MR ready to merge, check that someone other than its author reviewed it: RTBC on the work item, or a +1 note on the MR. A green pipeline after a rebase only means it can merge, not that it's been reviewed.
+- When you watch an MR on auto-merge, stop and report when it merges, when `merge_when_pipeline_succeeds` turns false, or when its pipeline fails. An MR that drops out of a merge train stays open with auto-merge off, so a loop that waits for `merged` never ends.
 - The user may not be able to merge every project they review. Before you list an MR as theirs to merge, check that they can merge it there. If you can't tell, ask.
 
 ## Labels and state
